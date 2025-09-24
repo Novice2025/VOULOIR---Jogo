@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOULOIR: O Jogo do Francês</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-background: #0D0F16;
+            --card-bg: #1A1D2B;
+            --gradient-start: #4A1D9E;
+            --gradient-end: #1E1A53;
+            --accent-color: #B28CFF;
+            --text-color: #E2E8F0;
+            --title-font: 'Bruno Ace SC', sans-serif;
+            --body-font: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-background);
+            color: var(--text-color);
+            font-family: var(--body-font);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .gradient-background {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            min-height: 100vh;
+        }
+
+        .gaming-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 2px solid transparent;
+        }
+
+        .gaming-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            border-color: var(--accent-color);
+        }
+
+        .gaming-button {
+            background: linear-gradient(90deg, #6b46c1 0%, #a561ef 100%);
+            border-radius: 9999px;
+            padding: 0.75rem 1.5rem;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .gaming-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+        }
+
+        .modal {
+            background: rgba(13, 15, 22, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--accent-color);
+        }
+    </style>
+</head>
+<body class="gradient-background">
+
+    <!-- Header (Netflix-like) -->
+    <header class="p-6 flex justify-between items-center z-10">
+        <div class="flex items-center space-x-4">
+            <svg class="w-10 h-10 text-accent-color" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 22h20L12 2zm0 14.5L15.5 10H8.5L12 16.5z"/>
+            </svg>
+            <h1 class="text-3xl font-bold font-title uppercase tracking-widest text-white">VOULOIR: O JOGO</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center border-2 border-accent-color cursor-pointer">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A11.052 11.052 0 0112 15c2.348 0 4.505.748 6.379 2.062M15 10a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-title text-white leading-tight mb-4">Bem-vindo(a) à sua Jornada Francesa</h2>
+            <p class="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto">Explore as diferentes formas de usar o verbo 'vouloir' em situações do dia a dia. Escolha um "episódio" para começar.</p>
+        </div>
+
+        <!-- Episode Cards Section -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+            <!-- Card 1: Presente (Present Tense) -->
+            <div class="gaming-card p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x250/333/fff?text=Querer+agora" alt="Querer agora" class="rounded-lg mb-4 w-full h-40 object-cover">
+                <h3 class="text-2xl font-bold font-title text-accent-color mb-2">Episódio 1: Le présent</h3>
+                <p class="text-gray-400 flex-grow mb-4">Aprenda a conjugar o verbo 'vouloir' no presente. Frases como "Eu quero um café" ou "Nós queremos viajar".</p>
+                <button onclick="showLesson(1)" class="gaming-button">Começar</button>
+            </div>
+
+            <!-- Card 2: Passé Composé (Past Tense) -->
+            <div class="gaming-card p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x250/333/fff?text=Quis+no+passado" alt="Quis no passado" class="rounded-lg mb-4 w-full h-40 object-cover">
+                <h3 class="text-2xl font-bold font-title text-accent-color mb-2">Episódio 2: Passé Composé</h3>
+                <p class="text-gray-400 flex-grow mb-4">Descubra como expressar o que você quis. "Eu quis o livro" ou "Ela quis ver o filme".</p>
+                <button onclick="showLesson(2)" class="gaming-button">Começar</button>
+            </div>
+
+            <!-- Card 3: Futur Simple (Simple Future) -->
+            <div class="gaming-card p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x250/333/fff?text=Querer+no+futuro" alt="Querer no futuro" class="rounded-lg mb-4 w-full h-40 object-cover">
+                <h3 class="text-2xl font-bold font-title text-accent-color mb-2">Episódio 3: Futur Simple</h3>
+                <p class="text-gray-400 flex-grow mb-4">Domine o uso do verbo 'vouloir' para expressar o que você quererá. "Eu quererei viajar" ou "Eles quererão um novo carro".</p>
+                <button onclick="showLesson(3)" class="gaming-button">Começar</button>
+            </div>
+
+            <!-- Card 4: Expressões -->
+            <div class="gaming-card p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x250/333/fff?text=Expressões" alt="Expressões" class="rounded-lg mb-4 w-full h-40 object-cover">
+                <h3 class="text-2xl font-bold font-title text-accent-color mb-2">Episódio 4: Expressões</h3>
+                <p class="text-gray-400 flex-grow mb-4">Aprenda expressões idiomáticas comuns com 'vouloir', como 'vouloir dire' (significar) e 'en vouloir à' (ter raiva de).</p>
+                <button onclick="showLesson(4)" class="gaming-button">Começar</button>
+            </div>
+
+            <!-- Card 5: Polidez -->
+            <div class="gaming-card p-6 flex flex-col items-center text-center">
+                <img src="https://placehold.co/400x250/333/fff?text=Polidez" alt="Polidez" class="rounded-lg mb-4 w-full h-40 object-cover">
+                <h3 class="text-2xl font-bold font-title text-accent-color mb-2">Episódio 5: Polidez</h3>
+                <p class="text-gray-400 flex-grow mb-4">Descubra como usar 'voudrais' para fazer pedidos educados e formais, como "Eu gostaria de um café".</p>
+                <button onclick="showLesson(5)" class="gaming-button">Começar</button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Modal for Lesson -->
+    <div id="lesson-modal" class="modal fixed inset-0 flex items-center justify-center p-4 hidden z-20">
+        <div class="modal-content w-full max-w-2xl p-8 text-center relative">
+            <button onclick="hideLesson()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div id="lesson-content">
+                <!-- Content will be injected here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lessons = {
+            1: {
+                title: "Episódio 1: Le présent",
+                scenarios: [
+                    { type: "fill-in-the-blank", question: "Eu quero um café. Complete a frase: 'Je ___ un café.'", hint: "Conjugue 'vouloir' para 'eu'.", correctAnswer: "veux", fullSentence: "Je ___ un café.", translation: "Eu quero um café." },
+                    { type: "fill-in-the-blank", question: "Nós queremos um bolo. Complete a frase: 'Nous ___ un gâteau.'", hint: "Conjugue 'vouloir' para 'nós'.", correctAnswer: "voulons", fullSentence: "Nous ___ un gâteau.", translation: "Nós queremos um bolo." },
+                    { type: "fill-in-the-blank", question: "Ele quer ir ao cinema. Complete a frase: 'Il ___ aller au cinéma.'", hint: "Conjugue 'vouloir' para 'ele'.", correctAnswer: "veut", fullSentence: "Il ___ aller au cinéma.", translation: "Ele quer ir ao cinema." },
+                    { type: "fill-in-the-blank", question: "Eles querem viajar. Complete a frase: 'Ils ___ voyager.'", hint: "Conjugue 'vouloir' para 'eles'.", correctAnswer: "veulent", fullSentence: "Ils ___ voyager.", translation: "Eles querem viajar." },
+                    { type: "fill-in-the-blank", question: "Você quer me ajudar? Complete a frase: 'Tu ___ m'aider ?'", hint: "Conjugue 'vouloir' para 'você'.", correctAnswer: "veux", fullSentence: "Tu ___ m'aider ?", translation: "Você quer me ajudar?" },
+                    { type: "fill-in-the-blank", question: "Vocês querem água? Complete a frase: 'Vous ___ de l'eau ?'", hint: "Conjugue 'vouloir' para 'vocês'.", correctAnswer: "voulez", fullSentence: "Vous ___ de l'eau ?", translation: "Vocês querem água?" }
+                ]
+            },
+            2: {
+                title: "Episódio 2: Passé Composé",
+                scenarios: [
+                    { type: "fill-in-the-blank", question: "Ela quis um novo casaco. Complete a frase: 'Elle a ___ un nouveau manteau.'", hint: "Use o particípio passado de 'vouloir'.", correctAnswer: "voulu", fullSentence: "Elle a ___ un nouveau manteau.", translation: "Ela quis um novo casaco." },
+                    { type: "fill-in-the-blank", question: "Nós quisemos dormir. Complete a frase: 'Nous avons ___ dormir.'", hint: "Use o particípio passado de 'vouloir'.", correctAnswer: "voulu", fullSentence: "Nous avons ___ dormir.", translation: "Nós quisemos dormir." },
+                    { type: "fill-in-the-blank", question: "Eles quiseram ver você. Complete a frase: 'Ils ont ___ te voir.'", hint: "Use o particípio passado de 'vouloir'.", correctAnswer: "voulu", fullSentence: "Ils ont ___ te voir.", translation: "Eles quiseram te ver." },
+                    { type: "fill-in-the-blank", question: "Eu quis ir ao parque. Complete a frase: 'J'ai ___ aller au parc.'", hint: "Use o particípio passado de 'vouloir'.", correctAnswer: "voulu", fullSentence: "J'ai ___ aller au parc.", translation: "Eu quis ir ao parque." },
+                    { type: "fill-in-the-blank", question: "Você quis comer pizza. Complete a frase: 'Tu as ___ manger de la pizza.'", hint: "Use o particípio passado de 'vouloir'.", correctAnswer: "voulu", fullSentence: "Tu as ___ manger de la pizza.", translation: "Você quis comer pizza." }
+                ]
+            },
+            3: {
+                title: "Episódio 3: Futur Simple",
+                scenarios: [
+                    { type: "fill-in-the-blank", question: "Ele quererá um carro novo. Complete a frase: 'Il ___ une nouvelle voiture.'", hint: "Conjugue 'vouloir' para o futuro simples para 'ele'.", correctAnswer: "voudra", fullSentence: "Il ___ une nouvelle voiture.", translation: "Ele quererá um carro novo." },
+                    { type: "fill-in-the-blank", question: "Nós quereremos ir à praia. Complete a frase: 'Nous ___ aller à la plage.'", hint: "Conjugue 'vouloir' para o futuro simples para 'nós'.", correctAnswer: "voudrons", fullSentence: "Nous ___ aller à la plage.", translation: "Nós quereremos ir à praia." },
+                    { type: "fill-in-the-blank", question: "Eu quererei um emprego melhor. Complete a frase: 'Je ___ un melhor emprego.'", hint: "Conjugue 'vouloir' para o futuro simples para 'eu'.", correctAnswer: "voudrai", fullSentence: "Je ___ un meilleur emploi.", translation: "Eu quererei um emprego melhor." },
+                    { type: "fill-in-the-blank", question: "Vocês quererão me ajudar? Complete a frase: 'Vous ___ m'aider ?'", hint: "Conjugue 'vouloir' para o futuro simples para 'vocês'.", correctAnswer: "voudrez", fullSentence: "Vous ___ m'aider ?", translation: "Vocês quererão me ajudar?" },
+                    { type: "fill-in-the-blank", question: "Eles quererão fazer isso. Complete a frase: 'Ils ___ faire ça.'", hint: "Conjugue 'vouloir' para o futuro simples para 'eles'.", correctAnswer: "voudront", fullSentence: "Ils ___ faire ça.", translation: "Eles quererão fazer isso." }
+                ]
+            },
+            4: {
+                title: "Episódio 4: Expressões",
+                scenarios: [
+                    { type: "fill-in-the-blank", question: "Isso quer dizer o quê? Complete a frase: 'Qu'est-ce que ça ___ dire ?'", hint: "Use a conjugação de 'vouloir' para 'ça'.", correctAnswer: "veut", fullSentence: "Qu'est-ce que ça ___ dire ?", translation: "O que isso quer dizer?" },
+                    { type: "fill-in-the-blank", question: "Você tem raiva de mim? Complete a frase: 'Tu m'___ en vouloir ?'", hint: "Use a conjugação de 'vouloir' para 'tu' no presente.", correctAnswer: "as", fullSentence: "Tu m'___ en vouloir ?", translation: "Você tem raiva de mim?" },
+                    { type: "fill-in-the-blank", question: "Nós estamos dispostos a ir. Complete a frase: 'Nous ___ bien y aller.'", hint: "Conjugue 'vouloir' para 'nós'.", correctAnswer: "voulons", fullSentence: "Nous ___ bien y aller.", translation: "Nós estamos dispostos a ir." },
+                    { type: "fill-in-the-blank", question: "Eles têm raiva de você. Complete a frase: 'Ils t'___ en vouloir.'", hint: "Use a conjugação de 'vouloir' para 'ils' no presente.", correctAnswer: "ont", fullSentence: "Ils t'___ en vouloir.", translation: "Eles têm raiva de você." },
+                    { type: "fill-in-the-blank", question: "Eu estou disposto a ajudar. Complete a frase: 'Je ___ bien aider.'", hint: "Conjugue 'vouloir' para 'eu'.", correctAnswer: "veux", fullSentence: "Je ___ bien aider.", translation: "Eu estou disposto a ajudar." }
+                ]
+            },
+            5: {
+                title: "Episódio 5: Polidez",
+                scenarios: [
+                    { type: "fill-in-the-blank", question: "Eu gostaria de um café, por favor. Complete a frase: 'Je ___ un café, s'il vous plaît.'", hint: "Conjugue 'vouloir' para a forma de polidez para 'eu'.", correctAnswer: "voudrais", fullSentence: "Je ___ un café, s'il vous plaît.", translation: "Eu gostaria de um café, por favor." },
+                    { type: "fill-in-the-blank", question: "Nós gostaríamos de reservar uma mesa. Complete a frase: 'Nous ___ réserver une table.'", hint: "Conjugue 'vouloir' para a forma de polidez para 'nós'.", correctAnswer: "voudrions", fullSentence: "Nous ___ réserver une table.", translation: "Nós gostaríamos de reservar uma mesa." },
+                    { type: "fill-in-the-blank", question: "Eles gostariam de ir. Complete a frase: 'Ils ___ bien y aller.'", hint: "Conjugue 'vouloir' para a forma de polidez para 'eles'.", correctAnswer: "voudraient", fullSentence: "Ils ___ bien y aller.", translation: "Eles gostariam de ir." },
+                    { type: "fill-in-the-blank", question: "Você gostaria de um copo de água? Complete a frase: 'Vous ___ un verre d'eau ?'", hint: "Conjugue 'vouloir' para a forma de polidez para 'vocês'.", correctAnswer: "voudriez", fullSentence: "Vous ___ un verre d'eau ?", translation: "Você gostaria de um copo de água?" }
+                ]
+            }
+        };
+
+        let currentLessonId = null;
+        let currentScenarioIndex = 0;
+
+        function showLesson(lessonId) {
+            currentLessonId = lessonId;
+            currentScenarioIndex = 0;
+            document.getElementById('lesson-modal').classList.remove('hidden');
+            renderScenario();
+        }
+
+        function hideLesson() {
+            document.getElementById('lesson-modal').classList.add('hidden');
+        }
+
+        function renderScenario() {
+            const lesson = lessons[currentLessonId];
+            if (!lesson) return;
+
+            const scenario = lesson.scenarios[currentScenarioIndex];
+            if (!scenario) {
+                // End of lesson
+                document.getElementById('lesson-content').innerHTML = `
+                    <h2 class="text-4xl font-bold font-title text-accent-color mb-4">Parabéns!</h2>
+                    <p class="text-lg text-gray-300 mb-6">Você completou todas as atividades do episódio "${lesson.title}".</p>
+                    <button onclick="hideLesson()" class="gaming-button">Voltar para o Menu</button>
+                `;
+                return;
+            }
+
+            let questionHtml = '';
+            let sentenceToDisplay = '';
+            
+            if (scenario.type === 'fill-in-the-blank') {
+                const parts = scenario.fullSentence.split('___');
+                // Handles one or more blanks
+                const blankPart = parts.slice(1, -1).map(p => ` <span class="text-accent-color italic">___</span> ${p.trim()}`).join('')
+                sentenceToDisplay = `<p class="text-2xl text-white font-semibold">${parts[0].trim()}<span class="text-accent-color italic">___</span>${blankPart} ${parts[parts.length - 1].trim()}</p>`;
+                questionHtml = `<p class="text-xl mb-4 text-gray-300">${scenario.question}</p>`;
+            } else { // full-sentence
+                sentenceToDisplay = `<p class="text-2xl text-white font-semibold">${scenario.question}</p>`;
+                questionHtml = `<p class="text-xl mb-4 text-gray-300">Traduza para o francês:</p>`;
+            }
+
+            const html = `
+                <h2 class="text-4xl font-bold font-title text-accent-color mb-4">${lesson.title}</h2>
+                <div class="bg-gray-800 p-6 rounded-lg text-left mb-6">
+                    ${questionHtml}
+                    ${sentenceToDisplay}
+                </div>
+                <div class="flex flex-col items-center space-y-4">
+                    <input type="text" id="answer-input" class="w-full max-w-xs p-3 text-center bg-gray-700 text-white rounded-md border border-gray-600 focus:outline-none focus:ring-2 focus:ring-accent-color" placeholder="Sua resposta aqui...">
+                    <button id="check-btn" onclick="checkAnswer()" class="gaming-button">Verificar</button>
+                </div>
+                <div id="feedback-message" class="mt-4 text-center"></div>
+                <button id="next-btn" onclick="nextScenario()" class="gaming-button mt-6 hidden">Próximo</button>
+            `;
+            document.getElementById('lesson-content').innerHTML = html;
+            document.getElementById('answer-input').focus();
+        }
+
+        function normalizeText(text) {
+            return text.toLowerCase().trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?'’]/g, "").replace(/\s{2,}/g, " ");
+        }
+
+        function checkAnswer() {
+            const input = document.getElementById('answer-input');
+            const feedback = document.getElementById('feedback-message');
+            const nextBtn = document.getElementById('next-btn');
+            const checkBtn = document.getElementById('check-btn');
+            const lesson = lessons[currentLessonId];
+            const scenario = lesson.scenarios[currentScenarioIndex];
+
+            if (!input.value.trim()) {
+                feedback.innerHTML = `<p class="text-red-500 font-bold text-xl">Por favor, digite sua resposta.</p>`;
+                return;
+            }
+
+            let isCorrect = normalizeText(input.value) === normalizeText(scenario.correctAnswer);
+
+            if (isCorrect) {
+                feedback.innerHTML = `<p class="text-green-500 font-bold text-xl">Correto!</p>
+                                      <p class="text-gray-400 mt-2">Resposta correta: <span class="text-white bg-green-700 rounded-lg p-1.5">${scenario.correctAnswer}</span></p>
+                                      <p class="text-gray-400 mt-2">Tradução: ${scenario.translation}</p>`;
+                nextBtn.classList.remove('hidden');
+                checkBtn.classList.add('hidden');
+            } else {
+                feedback.innerHTML = `<p class="text-red-500 font-bold text-xl">Ops, tente novamente.</p>
+                                      <p class="text-gray-400 mt-2">Dica: ${scenario.hint}</p>`;
+            }
+        }
+
+        function nextScenario() {
+            currentScenarioIndex++;
+            renderScenario();
+        }
+    </script>
+</body>
+</html>
